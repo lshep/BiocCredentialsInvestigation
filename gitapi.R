@@ -128,6 +128,10 @@ if (status == 201) {
 #########################################################
 #########################################################
 
+## in spb python script, added "write".
+## Is push here the same as write?
+## Per google: write is newer API and should be available 
+
 library(httr)
 library(jsonlite)
 library(dplyr)
