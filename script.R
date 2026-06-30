@@ -502,8 +502,6 @@ df_merged_pkg[which(df_merged_pkg$pkg=="updateObject"),]
 
 ##
 ## rgentlem has a few in conf
-## do we switch Roberts to team
-## or
 ## add rgentlem as github id in app
 
 df_merged_pkg[which(df_merged_pkg$pkg=="yeastExpData"),]
