@@ -19,7 +19,7 @@ json_data = fromJSON(json_file,flatten=TRUE)
 
 ## unknown github ids
 length(which(is.na(json_data$github_username)))
-## [1] 669
+## [1] 667
 
 ## Load and configure packages.conf file to map currently active package maintainers
 pkgs_conf = "packages.conf"
@@ -80,9 +80,9 @@ df_merged_pkg <- df_merged_username %>% arrange(pkg)%>% select(pkg, everything()
 
 ## how many packages don't have a github id
 length(which(is.na(df_merged_pkg$github_username)))
-##[1] 759
+##[1] 637
 length(which(is.na(df_merged_username$github_username)))
-##[1] 759
+##[1] 637
 
 
 ## but this could include potentially a package that has a maintainer with a
@@ -111,11 +111,11 @@ df_unique_pkg <- df_merged_pkg %>%
 
 
 ##> dim(df_unique_pkg)
-##[1] 3144    2
+##[1] 3143    2
 
 ## Which packages have no github username 
 length(which(is.na(df_unique_pkg$github_usernames)))
-##[1] 363
+##[1] 355
 
 no_githubid_pkg =
     as.list(df_unique_pkg[which(is.na(df_unique_pkg$github_usernames)),"pkg"])
@@ -125,389 +125,409 @@ save.image("Results.Rdata")
 
 
 > print(df_unique_pkg[which(is.na(df_unique_pkg$github_usernames)), "pkg"], n = Inf)
-## A tibble: 363 × 1
-    pkg                         
-    <chr>                       
-  1 ABarray                     
-  2 AGDEX                       
-  3 AHCytoBands                 
-  4 AIMS                        
-  5 AMOUNTAIN                   
-  6 ASAFE                       
-  7 ASGSCA                      
-  8 AgiMicroRna                 
-  9 Anaquin                     
- 10 AshkenazimSonChr21          
- 11 BADER                       
- 12 BAGS                        
- 13 BCRANK                      
- 14 BEAT                        
- 15 BSgenomeForge               
- 16 BUMHMM                      
- 17 BUS                         
- 18 BayesKnockdown              
- 19 BiRewire                    
- 20 BiSeq                       
- 21 BicARE                      
- 22 BioNet                      
- 23 BiocParallel                
- 24 CAFE                        
- 25 CAM3                        
- 26 CCPROMISE                   
- 27 CCl4                        
- 28 CFAssay                     
- 29 CGHcall                     
- 30 CGHnormaliter               
- 31 CLL                         
- 32 CNAnorm                     
- 33 CNORdt                      
- 34 CNTools                     
- 35 CNVPanelizer                
- 36 CNVrd2                      
- 37 CODEX                       
- 38 COHCAPanno                  
- 39 COSNet                      
- 40 CRCL18                      
- 41 CRImage                     
- 42 CSAR                        
- 43 CausalR                     
- 44 CellMapper                  
- 45 CellMapperData              
- 46 ChIPComp                    
- 47 ChromHeatMap                
- 48 ClusterJudge                
- 49 ConsensusClusterPlus        
- 50 Cormotif                    
- 51 CoverageView                
- 52 DART                        
- 53 DFP                         
- 54 DLBCL                       
- 55 DSS                         
- 56 DTA                         
- 57 DeconRNASeq                 
- 58 DriverNet                   
- 59 DrugVsDiseasedata           
- 60 DvDdata                     
- 61 EBarrays                    
- 62 EBcoexpress                 
- 63 EMDomics                    
- 64 EmpiricalBrownsMethod       
- 65 FANTOM3and4CAGE             
- 66 FISHalyseR                  
- 67 FRGEpistasis                
- 68 FitHiC                      
- 69 FlowSOM                     
- 70 FlowSorted.CordBlood.450k   
- 71 GAprediction                
- 72 GEWIST                      
- 73 GMRP                        
- 74 GRENITS                     
- 75 GSALightning                
- 76 GSBenchMark                 
- 77 GSEAlm                      
- 78 GSReg                       
- 79 GenVisR                     
- 80 GeneBreak                   
- 81 GeneGA                      
- 82 GeneMeta                    
- 83 GeneRegionScan              
- 84 GeneSelectMMD               
- 85 GlobalAncova                
- 86 GraphAlignment              
- 87 HEM                         
- 88 HIVcDNAvantWout03           
- 89 HelloRanges                 
- 90 HelloRangesData             
- 91 HumanAffyData               
- 92 HybridMTest                 
- 93 IMAS                        
- 94 ITALICS                     
- 95 ITALICSData                 
- 96 IVAS                        
- 97 IWTomics                    
- 98 IdeoViz                     
- 99 Illumina450ProbeVariants.db 
-100 KCsmart                     
-101 KEGGandMetacoreDzPathwaysGEO
-102 KEGGdzPathwaysGEO           
-103 LPE                         
-104 LedPred                     
-105 LiebermanAidenHiC2009       
-106 LinkHD                      
-107 Linnorm                     
-108 LiquidAssociation           
-109 LungCancerLines             
-110 LymphoSeq                   
-111 MAIT                        
-112 MBASED                      
-113 MBAmethyl                   
-114 MBCB                        
-115 MBttest                     
-116 MCbiclust                   
-117 MEDIPS                      
-118 MEDIPSData                  
-119 MEDME                       
-120 MMDiff2                     
-121 MMDiffBamSubset             
-122 MMUPHin                     
-123 MODA                        
-124 MWASTools                   
-125 MantelCorr                  
-126 MetaboSignal                
-127 MethPed                     
-128 MethTargetedNGS             
-129 MiChip                      
-130 MiPP                        
-131 MineICA                     
-132 MinimumDistance             
-133 Mulcom                      
-134 NCIgraph                    
-135 NCIgraphData                
-136 NGScopyData                 
-137 NTW                         
-138 NanoStringDiff              
-139 OPWeight                    
-140 OSAT                        
-141 OTUbase                     
-142 OmaDB                       
-143 OmicCircos                  
-144 Oscope                      
-145 PAA                         
-146 PLPE                        
-147 PREDA                       
-148 PREDAsampledata             
-149 PROMISE                     
-150 PROPER                      
-151 PROPS                       
-152 PROcess                     
-153 Path2PPI                    
-154 PlinkMatrix                 
-155 ProData                     
-156 Pviz                        
-157 QDNAseq.hg19                
-158 QDNAseq.mm10                
-159 RBM                         
-160 RCASPAR                     
-161 REMP                        
-162 RGSEA                       
-163 RIVER                       
-164 RLMM                        
-165 RNASeqPower                 
-166 RNAseq123                   
-167 RRBSdata                    
-168 RRHO                        
-169 RTCGAToolbox                
-170 RUVnormalize                
-171 RUVnormalizeData            
-172 RareVariantVis              
-173 RiboProfiling               
-174 Rmagpie                     
-175 SBMLR                       
-176 SICtools                    
-177 SLqPCR                      
-178 SNAGEE                      
-179 SNAGEEdata                  
-180 SNPediaR                    
-181 SPEM                        
-182 SVM2CRMdata                 
-183 SemDist                     
-184 SomatiCAData                
-185 SpeCond                     
-186 SwathXtend                  
-187 TCGAcrcmRNA                 
-188 TCGAcrcmiRNA                
-189 TCseq                       
-190 TIN                         
-191 TMixClust                   
-192 TPP                         
-193 TTMap                       
-194 TargetScore                 
-195 TargetScoreData             
-196 UNDO                        
-197 VanillaICE                  
-198 VariantTools                
-199 VariantToolsData            
-200 VegaMC                      
-201 WES.1KG.WUGSC               
-202 XDE                         
-203 aCGH                        
-204 acde                        
-205 affyILM                     
-206 agilp                       
-207 banocc                      
-208 biovizBase                  
-209 blima                       
-210 blimaTestingData            
-211 cMap2data                   
-212 cancerclass                 
-213 cancerdata                  
-214 cbaf                        
-215 ccrepe                      
-216 cellity                     
-217 cghMCR                      
-218 chipseq                     
-219 chopsticks                  
-220 chromDraw                   
-221 chromPlot                   
-222 clippda                     
-223 clst                        
-224 clstutils                   
-225 clustComp                   
-226 cnvGSA                      
-227 cnvGSAdata                  
-228 coGPS                       
-229 conumee                     
-230 covRNA                      
-231 cpvSNP                      
-232 ctc                         
-233 ctsGE                       
-234 cummeRbund                  
-235 curatedBreastData           
-236 dcGSA                       
-237 denyranges                  
-238 diffGeneAnalysis            
-239 diffloopdata                
-240 dks                         
-241 drawCell                    
-242 dyebias                     
-243 dyebiasexamples             
-244 eudysbiome                  
-245 fCI                         
-246 fdrame                      
-247 flowBeads                   
-248 flowCHIC                    
-249 flowCyBar                   
-250 flowMeans                   
-251 flowPloidy                  
-252 flowPloidyData              
-253 flowPlots                   
-254 garfield                    
-255 gcapc                       
-256 gcrma                       
-257 genArise                    
-258 geneAttribution             
-259 geneRxCluster               
-260 gep2pep                     
-261 ggbio                       
-262 heatmaps                    
-263 hgu133plus2CellScore        
-264 hierGWAS                    
-265 hopach                      
-266 humanStemCell               
-267 hyperdraw                   
-268 iASeq                       
-269 iGC                         
-270 ibh                         
-271 idiogram                    
-272 immunoClust                 
-273 impute                      
-274 isobar                      
-275 keggorthology               
-276 lmdme                       
-277 lpNet                       
-278 lumi                        
-279 lumiBarnes                  
-280 lungExpression              
-281 mapscape                    
-282 massiR                      
-283 mdqc                        
-284 metahdep                    
-285 methylMnM                   
-286 mfa                         
-287 miRNApath                   
-288 microRNA                    
-289 mirIntegrator               
-290 mosaics                     
-291 mosaicsExample              
-292 motifbreakR                 
-293 msgbsR                      
-294 msmsEDA                     
-295 msmsTests                   
-296 multiscan                   
-297 muscle                      
-298 netprioR                    
-299 normalize450K               
-300 npGSEA                      
-301 occugene                    
-302 odseq                       
-303 oligoClasses                
-304 omicplotR                   
-305 paircompviz                 
-306 panp                        
-307 pathifier                   
-308 peco                        
-309 pepDat                      
-310 pepStat                     
-311 pgca                        
-312 phenoTest                   
-313 phenopath                   
-314 plier                       
-315 pmm                         
-316 powerTCR                    
-317 prebs                       
-318 prebsdata                   
-319 pvac                        
-320 pvca                        
-321 qusage                      
-322 rCGH                        
-323 rain                        
-324 rbsurv                      
-325 rfPred                      
-326 rheumaticConditionWOLLBOLD  
-327 rnaseqcomp                  
-328 rqt                         
-329 rsbml                       
-330 runibic                     
-331 sagenhaft                   
-332 seqPattern                  
-333 seqsetvis                   
-334 serumStimulation            
-335 sigsquared                  
-336 simpIntLists                
-337 sizepower                   
-338 skewr                       
-339 spikeLI                     
-340 sscu                        
-341 ssize                       
-342 stemHypoxia                 
-343 stepNorm                    
-344 switchde                    
-345 test-package                
-346 testbiocpackage1234         
-347 tigre                       
-348 timecourse                  
-349 timescape                   
-350 tissueTreg                  
-351 tkWidgets                   
-352 transcriptR                 
-353 traseR                      
-354 uSORT                       
-355 updateObject                
-356 vbmp                        
-357 wavClusteR                  
-358 widgetTools                 
-359 xmapbridge                  
-360 yeastExpData                
-361 yeastGSData                 
-362 yeastRNASeq                 
-363 zFPKM                       
+## A tibble: 355 × 1
+##     pkg                         
+##     <chr>                       
+##      1 ABarray                     
+##   2 AGDEX                       
+##   3 AIMS                        
+##   4 AMOUNTAIN                   
+##   5 ASAFE                       
+##   6 ASGSCA                      
+##   7 AgiMicroRna                 
+##   8 Anaquin                     
+##   9 AshkenazimSonChr21          
+##  10 BADER                       
+##  11 BAGS                        
+##  12 BCRANK                      
+##  13 BEAT                        
+##  14 BSgenomeForge               
+##  15 BUMHMM                      
+##  16 BUS                         
+##  17 BayesKnockdown              
+##  18 BiRewire                    
+##  19 BiSeq                       
+##  20 BicARE                      
+##  21 BioNet                      
+##  22 BiocParallel                
+##  23 CAFE                        
+##  24 CAM3                        
+##  25 CCPROMISE                   
+##  26 CCl4                        
+##  27 CFAssay                     
+##  28 CGHcall                     
+##  29 CGHnormaliter               
+##  30 CLL                         
+##  31 CNAnorm                     
+##  32 CNORdt                      
+##  33 CNTools                     
+##  34 CNVPanelizer                
+##  35 CNVrd2                      
+##  36 CODEX                       
+##  37 COHCAPanno                  
+##  38 COSNet                      
+##  39 CRCL18                      
+##  40 CRImage                     
+##  41 CSAR                        
+##  42 CausalR                     
+##  43 CellMapper                  
+##  44 CellMapperData              
+##  45 ChIPComp                    
+##  46 ChromHeatMap                
+##  47 ClusterJudge                
+##  48 ConsensusClusterPlus        
+##  49 Cormotif                    
+##  50 CoverageView                
+##  51 DART                        
+##  52 DFP                         
+##  53 DLBCL                       
+##  54 DSS                         
+##  55 DTA                         
+##  56 DeconRNASeq                 
+##  57 DriverNet                   
+##  58 DrugVsDiseasedata           
+##  59 DvDdata                     
+##  60 EBarrays                    
+##  61 EBcoexpress                 
+##  62 EMDomics                    
+##  63 EmpiricalBrownsMethod       
+##  64 FANTOM3and4CAGE             
+##  65 FISHalyseR                  
+##  66 FRGEpistasis                
+##  67 FitHiC                      
+##  68 FlowSOM                     
+##  69 FlowSorted.CordBlood.450k   
+##  70 GAprediction                
+##  71 GEWIST                      
+##  72 GMRP                        
+##  73 GRENITS                     
+##  74 GSALightning                
+##  75 GSBenchMark                 
+##  76 GSEAlm                      
+##  77 GSReg                       
+##  78 GenVisR                     
+##  79 GeneBreak                   
+##  80 GeneGA                      
+##  81 GeneMeta                    
+##  82 GeneRegionScan              
+##  83 GeneSelectMMD               
+##  84 GlobalAncova                
+##  85 GraphAlignment              
+##  86 HEM                         
+##  87 HIVcDNAvantWout03           
+##  88 HumanAffyData               
+##  89 HybridMTest                 
+##  90 IMAS                        
+##  91 ITALICS                     
+##  92 ITALICSData                 
+##  93 IVAS                        
+##  94 IWTomics                    
+##  95 IdeoViz                     
+##  96 Illumina450ProbeVariants.db 
+##  97 KCsmart                     
+##  98 KEGGandMetacoreDzPathwaysGEO
+##  99 KEGGdzPathwaysGEO           
+## 100 LPE                         
+## 101 LedPred                     
+## 102 LiebermanAidenHiC2009       
+## 103 LinkHD                      
+## 104 Linnorm                     
+## 105 LiquidAssociation           
+## 106 LungCancerLines             
+## 107 LymphoSeq                   
+## 108 MAIT                        
+## 109 MBASED                      
+## 110 MBAmethyl                   
+## 111 MBCB                        
+## 112 MBttest                     
+## 113 MCbiclust                   
+## 114 MEDIPS                      
+## 115 MEDIPSData                  
+## 116 MEDME                       
+## 117 MMDiff2                     
+## 118 MMDiffBamSubset             
+## 119 MMUPHin                     
+## 120 MODA                        
+## 121 MWASTools                   
+## 122 MantelCorr                  
+## 123 MetaboSignal                
+## 124 MethPed                     
+## 125 MethTargetedNGS             
+## 126 MiChip                      
+## 127 MiPP                        
+## 128 MineICA                     
+## 129 MinimumDistance             
+## 130 Mulcom                      
+## 131 NCIgraph                    
+## 132 NCIgraphData                
+## 133 NGScopyData                 
+## 134 NTW                         
+## 135 NanoStringDiff              
+## 136 OPWeight                    
+## 137 OSAT                        
+## 138 OTUbase                     
+## 139 OmaDB                       
+## 140 OmicCircos                  
+## 141 Oscope                      
+## 142 PAA                         
+## 143 PLPE                        
+## 144 PREDA                       
+## 145 PREDAsampledata             
+## 146 PROMISE                     
+## 147 PROPER                      
+## 148 PROPS                       
+## 149 PROcess                     
+## 150 Path2PPI                    
+## 151 PlinkMatrix                 
+## 152 ProData                     
+## 153 Pviz                        
+## 154 QDNAseq.hg19                
+## 155 QDNAseq.mm10                
+## 156 RBM                         
+## 157 RCASPAR                     
+## 158 REMP                        
+## 159 RGSEA                       
+## 160 RIVER                       
+## 161 RLMM                        
+## 162 RNASeqPower                 
+## 163 RNAseq123                   
+## 164 RRBSdata                    
+## 165 RRHO                        
+## 166 RTCGAToolbox                
+## 167 RUVnormalize                
+## 168 RUVnormalizeData            
+## 169 RareVariantVis              
+## 170 RiboProfiling               
+## 171 Rmagpie                     
+## 172 SBMLR                       
+## 173 SICtools                    
+## 174 SLqPCR                      
+## 175 SNAGEE                      
+## 176 SNAGEEdata                  
+## 177 SNPediaR                    
+## 178 SPEM                        
+## 179 SVM2CRMdata                 
+## 180 SemDist                     
+## 181 SomatiCAData                
+## 182 SpeCond                     
+## 183 SwathXtend                  
+## 184 TCGAcrcmRNA                 
+## 185 TCGAcrcmiRNA                
+## 186 TCseq                       
+## 187 TIN                         
+## 188 TMixClust                   
+## 189 TPP                         
+## 190 TTMap                       
+## 191 TargetScore                 
+## 192 TargetScoreData             
+## 193 UNDO                        
+## 194 VanillaICE                  
+## 195 VegaMC                      
+## 196 WES.1KG.WUGSC               
+## 197 XDE                         
+## 198 aCGH                        
+## 199 acde                        
+## 200 affyILM                     
+## 201 agilp                       
+## 202 banocc                      
+## 203 biovizBase                  
+## 204 blima                       
+## 205 blimaTestingData            
+## 206 cMap2data                   
+## 207 cancerclass                 
+## 208 cancerdata                  
+## 209 cbaf                        
+## 210 ccrepe                      
+## 211 cellity                     
+## 212 cghMCR                      
+## 213 chipseq                     
+## 214 chopsticks                  
+## 215 chromDraw                   
+## 216 chromPlot                   
+## 217 clippda                     
+## 218 clst                        
+## 219 clstutils                   
+## 220 clustComp                   
+## 221 cnvGSA                      
+## 222 cnvGSAdata                  
+## 223 coGPS                       
+## 224 conumee                     
+## 225 covRNA                      
+## 226 cpvSNP                      
+## 227 ctc                         
+## 228 ctsGE                       
+## 229 cummeRbund                  
+## 230 curatedBreastData           
+## 231 dcGSA                       
+## 232 denyranges                  
+## 233 diffGeneAnalysis            
+## 234 diffloopdata                
+## 235 dks                         
+## 236 drawCell                    
+## 237 dyebias                     
+## 238 dyebiasexamples             
+## 239 eudysbiome                  
+## 240 fCI                         
+## 241 fdrame                      
+## 242 flowBeads                   
+## 243 flowCHIC                    
+## 244 flowCyBar                   
+## 245 flowMeans                   
+## 246 flowPloidy                  
+## 247 flowPloidyData              
+## 248 flowPlots                   
+## 249 garfield                    
+## 250 gcapc                       
+## 251 gcrma                       
+## 252 genArise                    
+## 253 geneAttribution             
+## 254 geneRxCluster               
+## 255 gep2pep                     
+## 256 heatmaps                    
+## 257 hgu133plus2CellScore        
+## 258 hierGWAS                    
+## 259 hopach                      
+## 260 humanStemCell               
+## 261 hyperdraw                   
+## 262 iASeq                       
+## 263 iGC                         
+## 264 ibh                         
+## 265 idiogram                    
+## 266 immunoClust                 
+## 267 impute                      
+## 268 isobar                      
+## 269 keggorthology               
+## 270 lmdme                       
+## 271 lpNet                       
+## 272 lumi                        
+## 273 lumiBarnes                  
+## 274 lungExpression              
+## 275 mapscape                    
+## 276 massiR                      
+## 277 mdqc                        
+## 278 metahdep                    
+## 279 methylMnM                   
+## 280 mfa                         
+## 281 miRNApath                   
+## 282 mirIntegrator               
+## 283 mosaics                     
+## 284 mosaicsExample              
+## 285 motifbreakR                 
+## 286 msgbsR                      
+## 287 msmsEDA                     
+## 288 msmsTests                   
+## 289 multiscan                   
+## 290 muscle                      
+## 291 netprioR                    
+## 292 normalize450K               
+## 293 npGSEA                      
+## 294 occugene                    
+## 295 odseq                       
+## 296 oligoClasses                
+## 297 omicplotR                   
+## 298 paircompviz                 
+## 299 panp                        
+## 300 pathifier                   
+## 301 peco                        
+## 302 pepDat                      
+## 303 pepStat                     
+## 304 pgca                        
+## 305 phenoTest                   
+## 306 phenopath                   
+## 307 plier                       
+## 308 pmm                         
+## 309 powerTCR                    
+## 310 prebs                       
+## 311 prebsdata                   
+## 312 pvac                        
+## 313 pvca                        
+## 314 qusage                      
+## 315 rCGH                        
+## 316 rain                        
+## 317 rbsurv                      
+## 318 rfPred                      
+## 319 rheumaticConditionWOLLBOLD  
+## 320 rnaseqcomp                  
+## 321 rqt                         
+## 322 runibic                     
+## 323 sagenhaft                   
+## 324 seqPattern                  
+## 325 seqsetvis                   
+## 326 serumStimulation            
+## 327 sigsquared                  
+## 328 simpIntLists                
+## 329 sizepower                   
+## 330 skewr                       
+## 331 spikeLI                     
+## 332 sscu                        
+## 333 ssize                       
+## 334 stemHypoxia                 
+## 335 stepNorm                    
+## 336 switchde                    
+## 337 test-package                
+## 338 testbiocpackage1234         
+## 339 tigre                       
+## 340 timecourse                  
+## 341 timescape                   
+## 342 tissueTreg                  
+## 343 tkWidgets                   
+## 344 transcriptR                 
+## 345 traseR                      
+## 346 uSORT                       
+## 347 updateObject                
+## 348 vbmp                        
+## 349 wavClusteR                  
+## 350 widgetTools                 
+## 351 xmapbridge                  
+## 352 yeastExpData                
+## 353 yeastGSData                 
+## 354 yeastRNASeq                 
+## 355 zFPKM                             
 
 
 
 ## investigate a package
 ## example of a false positive that can be resolved
 ## uses hpages instead of hpages@fhcrc.org in conf
-df_merged_pkg[which(df_merged_pkg$pkg=="UpdateObject"),]
+df_merged_pkg[which(df_merged_pkg$pkg=="updateObject"),]
+
+##              pkg usernames email github_username
+##4526 updateObject    hpages  <NA>            <NA>
+
+
+##
+## BiocParallel and BSgenomeForge can also be resolved
+##
+
 
 ##
 ## rgentlem has a few in conf
 ## do we switch Roberts to team
 ## or
 ## add rgentlem as github id in app
-##
+
+df_merged_pkg[which(df_merged_pkg$pkg=="yeastExpData"),]
+
+##              pkg usernames              email github_username
+##4593 yeastExpData  rgentlem rgentlem@fhcrc.org            <NA>
+
+
 ## (I already added Michael Lawrence's github id that was missing)
 ##
 ## There may be more like this where the username is actually the github id but
 ## simply not added as such in the app....
 ## should we try the username if the github id is not available
 ##       will need to catch errors then if github id not found... 
+##    on quick glance probably only a handful would be fixed with this
+##    might not be worth the complexity to try and implement (see below full table
+
+
+df_merged_pkg[which(df_merged_pkg$pkg %in% unname(unlist(no_githubid_pkg))),]
+
+
+##
+## What do we do with these?
+## Email explaining now all maintainers will need a github id
+## Do we deprecate missing?
+## Post on help page to try and track down or get new maintainers?
+##
