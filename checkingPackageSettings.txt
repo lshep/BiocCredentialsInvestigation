@@ -9,7 +9,7 @@
 - should not be able to force push to RELEASE_3_24 and devel
 - should be able to create a branch
 - should not be able to create a branch starting with RELEASE_
-- should not be able to delete any branch
+- should not be able to delete any branch (devel or RELEASE_*)
  
 - ?? should not be able to initialize actions or workflows ??
 - ?? are they able to change the default branch ?? 
