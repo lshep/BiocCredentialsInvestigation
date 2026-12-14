@@ -55,3 +55,10 @@ for (i in seq_len(nrow(test_df))) {
         constructed_url = c(constructed_url, NA_character_)
     } 
 }
+
+
+
+
+# none_assigned
+# assigned_status <- cbind(pkg_repo, github_id, api_status, constructed_url)
+# save(none_assigned, assigned_status, file="assigned_status_res.Rdata")
