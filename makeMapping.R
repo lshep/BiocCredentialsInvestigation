@@ -72,7 +72,8 @@ df_unique_pkg <- df_merged_pkg %>%
 
 ## The table to map removing packages with no valid github username
 ## Multiple github usernames separated with comma
-mapping_table <- df_unique_pkg[!is.na(df_unique_pkg$github_usernames),]
+mapping_table_all <- df_unique_pkg
+mapping_table_noNA <- df_unique_pkg[!is.na(df_unique_pkg$github_usernames),]
 
 
 ## # A tibble: 2,861 × 2
@@ -86,3 +87,7 @@ mapping_table <- df_unique_pkg[!is.na(df_unique_pkg$github_usernames),]
 ## ...
 ##  32 ASSET                    sbstatgen, wheelerb         
 ## ... 
+
+
+save(mapping_table_all, mapping_table_noNA, file="MappingTables.Rdata")
+
