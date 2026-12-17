@@ -1,24 +1,22 @@
 ## General Public
 
-- should not be able to push or force push to any branch
+- should not be able to push,  or force push, to any branch. essentially read-only access. 
+- should not have access to any settings 
 
 ## Write Access
 
 - should not be able to push to RELEASE_3_23
 - should be able to push to RELEASE_3_24 and devel
-- should not be able to force push to RELEASE_3_24 and devel
-- should be able to create a branch
+- should not be able to force push to RELEASE_3_23, RELEASE_3_24 and devel
+- should be able to create a branch that does NOT start with RELEASE_*
 - should not be able to create a branch starting with RELEASE_
 - should not be able to delete any branch (devel or RELEASE_*)
- 
 - ?? should not be able to initialize actions or workflows ??
-- ?? are they able to change the default branch ?? 
+- ?? are they able to change the default branch / what settings are shown and available ?? 
 
-## Admin Access
+##Admin Access
 
-- should be able to do everything except should not be able to push changes to
-  frozen releases
-
+- should be able to do everything except should not be able to push changes to frozen releases
 
 ##########################################################################################
 
