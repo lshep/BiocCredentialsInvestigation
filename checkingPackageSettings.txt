@@ -7,7 +7,7 @@
 
 - should not be able to push to RELEASE_3_23
 - should be able to push to RELEASE_3_24 and devel
-- should not be able to force push to RELEASE_3_23, RELEASE_3_24 and devel
+- should not be able to force push to RELEASE_3_23, RELEASE_3_24 and devel (git reset)
 - should be able to create a branch that does NOT start with RELEASE_*
 - should not be able to create a branch starting with RELEASE_
 - should not be able to delete any branch (devel or RELEASE_*)
